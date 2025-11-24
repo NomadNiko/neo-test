@@ -1,65 +1,135 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
 
 export default function Home() {
+  const [toggles, setToggles] = useState({
+    1: false,
+    2: false,
+    3: false,
+    4: false,
+    5: false,
+    6: false,
+  });
+
+  const handleToggle = (id: number) => {
+    setToggles(prev => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const switches = [
+    {
+      id: 1,
+      size: 200,
+      iconSize: 70,
+      iconClass: "fa-power-off",
+      shape: "circle",
+      color: "#f5d5d8",
+      popOut: false
+    },
+    {
+      id: 2,
+      size: 150,
+      iconSize: 50,
+      iconClass: "fa-heart",
+      shape: "circle",
+      color: "#d5e5f5",
+      popOut: true
+    },
+    {
+      id: 3,
+      size: 180,
+      iconSize: 60,
+      iconClass: "fa-certificate",
+      shape: "square",
+      color: "#f5f5d5",
+      popOut: true
+    },
+    {
+      id: 4,
+      size: 160,
+      iconSize: 55,
+      iconClass: "fa-wifi",
+      shape: "square",
+      color: "#d5f5e5",
+      popOut: false
+    },
+    {
+      id: 5,
+      size: 220,
+      iconSize: 75,
+      iconClass: "fa-lightbulb-o",
+      shape: "circle",
+      color: "#e5d5f5",
+      popOut: false
+    },
+    {
+      id: 6,
+      size: 140,
+      iconSize: 45,
+      iconClass: "fa-sun-o",
+      shape: "square",
+      color: "#d5f5f5",
+      popOut: true
+    },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+      />
+
+      <div className="min-h-screen flex items-center justify-center p-8" style={{ background: '#fafafa' }}>
+        <div className="max-w-6xl w-full">
+          <div className="grid grid-cols-2 gap-8">
+            {switches.map((sw) => (
+              <div
+                key={sw.id}
+                className="p-8 flex items-center justify-center"
+                style={{
+                  background: sw.color,
+                  borderRadius: '20px',
+                  boxShadow: sw.id % 2 === 1
+                    ? 'inset -5px -5px 9px rgba(255, 255, 255, 0.45), inset 5px 5px 9px rgba(94, 104, 121, 0.3)'
+                    : '-5px -5px 9px rgba(255, 255, 255, 0.45), 5px 5px 9px rgba(94, 104, 121, 0.3)',
+                }}
+              >
+                <div
+                  onClick={() => handleToggle(sw.id)}
+                  style={{
+                    height: `${sw.size}px`,
+                    width: `${sw.size}px`,
+                    borderRadius: sw.shape === 'circle' ? '50%' : '20px',
+                    boxShadow: sw.popOut
+                      ? (toggles[sw.id]
+                          ? `-10px -10px 15px rgba(255, 255, 255, 0.5), 10px 10px 15px rgba(70, 70, 70, 0.12)`
+                          : `inset -10px -10px 15px rgba(255, 255, 255, 0.5), inset 10px 10px 15px rgba(70, 70, 70, 0.12)`)
+                      : (toggles[sw.id]
+                          ? `-10px -10px 15px rgba(255, 255, 255, 0.5), 10px 10px 15px rgba(70, 70, 70, 0.12), inset -10px -10px 15px rgba(255, 255, 255, 0.5), inset 10px 10px 15px rgba(70, 70, 70, 0.12)`
+                          : `-10px -10px 15px rgba(255, 255, 255, 0.5), 10px 10px 15px rgba(70, 70, 70, 0.12)`),
+                    border: `${sw.size * 0.1}px solid ${sw.color}`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    transition: 'all 0.3s ease',
+                  }}
+                >
+                  <i
+                    className={`fa ${sw.iconClass}`}
+                    style={{
+                      fontSize: `${sw.iconSize}px`,
+                      color: toggles[sw.id] ? '#15e38a' : '#7a7a7a',
+                      transition: 'color 0.3s ease',
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+    </>
   );
 }
